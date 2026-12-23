@@ -1,0 +1,134 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-0a1default",
+      "GroupName": "default",
+      "VpcId": "vpc-01",
+      "IpPermissions": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [
+            {
+              "GroupId": "sg-0a1default"
+            }
+          ],
+          "IpRanges": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-0b2web",
+      "GroupName": "web",
+      "VpcId": "vpc-01",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [
+            {
+              "CidrIpv6": "::/0"
+            }
+          ]
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 22,
+          "ToPort": 22,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0",
+              "Description": "temp debug"
+            }
+          ]
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 22,
+          "ToPort": 22,
+          "IpRanges": [
+            {
+              "CidrIp": "198.51.100.10/32",
+              "Description": "office"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-0c3data",
+      "GroupName": "data",
+      "VpcId": "vpc-01",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 27017,
+          "ToPort": 27017,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ]
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 0,
+          "ToPort": 65535,
+          "IpRanges": [
+            {
+              "CidrIp": "10.0.0.0/16"
+            }
+          ]
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 5432,
+          "ToPort": 5432,
+          "IpRanges": [
+            {
+              "CidrIp": "10.0.1.0/24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-0d4legacy",
+      "GroupName": "legacy-vendor",
+      "VpcId": "vpc-01",
+      "IpPermissions": [
+        {
+          "IpProtocol": "-1",
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0",
+              "Description": "vendor onboarding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-0e5api",
+      "GroupName": "api",
+      "VpcId": "vpc-01",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "UserIdGroupPairs": [
+            {
+              "GroupId": "sg-0b2web"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
